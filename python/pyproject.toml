@@ -1,0 +1,31 @@
+[project]
+name = "aoc-python"
+version = "0.1.0"
+description = "Advent of Code solutions in Python."
+requires-python = ">=3.14"
+dependencies = [
+    "aoc",
+    "typer>=0.20.0",
+    "z3-solver>=4.15.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["aoc"]
+
+[tool.uv.sources]
+aoc = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
