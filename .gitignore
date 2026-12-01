@@ -1051,3 +1051,4 @@ dkms.conf
 # Python / uv
 .venv/
 venv/
+.ruff_cache/
