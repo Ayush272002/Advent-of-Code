@@ -604,7 +604,7 @@ macro(conan_provide_dependency method package_name)
             endif()
             unset(_build_configs_length)
         else()
-            # No configuration overrides, provide sensible defaults            
+            # No configuration overrides, provide sensible defaults
             if(_multiconfig_generator)
                 set(_build_configs Release Debug)
             else()

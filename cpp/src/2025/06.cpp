@@ -10,7 +10,9 @@
 #include <string_view>
 #include <vector>
 
-#include "AOC.hpp"
+#include "aoc/solution.hpp"
+
+namespace aoc::y2025::d06 {
 
 template <typename T>
 concept Numeric = std::integral<T> || std::floating_point<T>;
@@ -324,23 +326,7 @@ private:
     return Part2Solver{}.solve(input);
 }
 
-int main() {
-    try {
-        const auto input = AOC::fetchAOCInputVector(2025, 6);
-        std::println("Input lines: {}", input.size());
+AOC_REGISTER(2025, 6, 1, [](const aoc::Input& in) { return part1(in.lines); })
+AOC_REGISTER(2025, 6, 2, [](const aoc::Input& in) { return part2(in.lines); })
 
-        const auto part1_ans = std::to_string(part1(input));
-        const auto part2_ans = std::to_string(part2(input));
-
-        std::println("Part 1: {}", part1_ans);
-        std::println("Part 2: {}", part2_ans);
-
-        AOC::submitAnswer(2025, 6, 1, part1_ans);
-        AOC::submitAnswer(2025, 6, 2, part2_ans);
-    } catch (const std::exception& e) {
-        std::cerr << std::format("Error: {}\n", e.what());
-        return 1;
-    }
-
-    return 0;
-}
+}  // namespace aoc::y2025::d06

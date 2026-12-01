@@ -9,7 +9,9 @@
 #include <string>
 #include <vector>
 
-#include "AOC.hpp"
+#include "aoc/solution.hpp"
+
+namespace aoc::y2025::d07 {
 
 template <typename T>
 concept Integral = std::integral<T>;
@@ -257,22 +259,7 @@ private:
     return Part2Solution(input).solve();
 }
 
-int main() {
-    try {
-        std::vector<std::string> input = AOC::fetchAOCInputVector(2025, 7);
+AOC_REGISTER(2025, 7, 1, [](const aoc::Input& in) { return part1(in.lines); })
+AOC_REGISTER(2025, 7, 2, [](const aoc::Input& in) { return part2(in.lines); })
 
-        std::string part1_ans = std::to_string(part1(input));
-        std::string part2_ans = std::to_string(part2(input));
-
-        std::println("Part 1 ans : {}", part1_ans);
-        std::println("Part 2 ans : {}", part2_ans);
-
-        AOC::submitAnswer(2025, 7, 1, part1_ans);
-        AOC::submitAnswer(2025, 7, 2, part2_ans);
-    } catch (const std::exception& e) {
-        std::cerr << "Error fetching input: " << e.what() << "\n";
-        return 1;
-    }
-
-    return 0;
-}
+}  // namespace aoc::y2025::d07

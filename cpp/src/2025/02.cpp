@@ -4,7 +4,9 @@
 #include <utility>
 #include <vector>
 
-#include "AOC.hpp"
+#include "aoc/solution.hpp"
+
+namespace aoc::y2025::d02 {
 
 std::vector<std::pair<long long, long long> > parseRanges(
     const std::string_view input) {
@@ -85,22 +87,7 @@ long long part2(std::string_view input) {
     return sum;
 }
 
-int main() {
-    try {
-        const std::string input = AOC::fetchRawInput(2025, 2);
+AOC_REGISTER(2025, 2, 1, [](const aoc::Input& in) { return part1(in.raw); })
+AOC_REGISTER(2025, 2, 2, [](const aoc::Input& in) { return part2(in.raw); })
 
-        std::string part1_ans = std::to_string(part1(input));
-        std::string part2_ans = std::to_string(part2(input));
-
-        std::println("Part 1 ans : {}", part1_ans);
-        std::println("Part 2 ans : {}", part2_ans);
-
-        AOC::submitAnswer(2025, 2, 1, part1_ans);
-        AOC::submitAnswer(2025, 2, 2, part2_ans);
-    } catch (const std::exception& e) {
-        std::cerr << "Error fetching input: " << e.what() << "\n";
-        return 1;
-    }
-
-    return 0;
-}
+}  // namespace aoc::y2025::d02

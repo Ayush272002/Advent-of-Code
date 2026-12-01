@@ -1,0 +1,6 @@
+CompileFlags:
+  CompilationDatabase: cmake-build-debug
+
+Diagnostics:
+  MissingIncludes: Strict
+  UnusedIncludes: Strict
